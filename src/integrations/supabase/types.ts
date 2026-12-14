@@ -10,17 +10,54 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "14.5"
+    PostgrestVersion: "14.17"
   }
   public: {
     Tables: {
+      note_trade_links: {
+        Row: {
+          created_at: string
+          note_id: string
+          trade_id: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          note_id: string
+          trade_id: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          note_id?: string
+          trade_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "note_trade_links_note_id_fkey"
+            columns: ["note_id"]
+            isOneToOne: false
+            referencedRelation: "notes"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "note_trade_links_trade_id_fkey"
+            columns: ["trade_id"]
+            isOneToOne: false
+            referencedRelation: "trades"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       notes: {
         Row: {
           bad: string
           better: string
           created_at: string
           id: string
-          images: Json
+          images: NonNullable<Json>
           note_created_at: number
           taken: string
           title: string
@@ -28,12 +65,13 @@ export type Database = {
           user_id: string
           works: string
         }
+        ComputedFields: never
         Insert: {
           bad?: string
           better?: string
           created_at?: string
           id?: string
-          images?: Json
+          images?: NonNullable<Json>
           note_created_at: number
           taken?: string
           title?: string
@@ -46,13 +84,149 @@ export type Database = {
           better?: string
           created_at?: string
           id?: string
-          images?: Json
+          images?: NonNullable<Json>
           note_created_at?: number
           taken?: string
           title?: string
           updated_at?: string
           user_id?: string
           works?: string
+        }
+        Relationships: []
+      }
+      trades: {
+        Row: {
+          asset_class: string
+          close_price: number | null
+          closed_at: string | null
+          commission: number
+          created_at: string
+          external_trade_id: string
+          id: string
+          open_price: number | null
+          opened_at: string
+          position_id: string | null
+          profit: number
+          raw_data: NonNullable<Json>
+          side: string
+          status: string
+          stop_loss: number | null
+          swap: number
+          symbol: string
+          take_profit: number | null
+          trading_account_id: string
+          updated_at: string
+          user_id: string
+          volume: number
+        }
+        ComputedFields: never
+        Insert: {
+          asset_class?: string
+          close_price?: number | null
+          closed_at?: string | null
+          commission?: number
+          created_at?: string
+          external_trade_id: string
+          id?: string
+          open_price?: number | null
+          opened_at: string
+          position_id?: string | null
+          profit?: number
+          raw_data?: NonNullable<Json>
+          side: string
+          status: string
+          stop_loss?: number | null
+          swap?: number
+          symbol: string
+          take_profit?: number | null
+          trading_account_id: string
+          updated_at?: string
+          user_id: string
+          volume?: number
+        }
+        Update: {
+          asset_class?: string
+          close_price?: number | null
+          closed_at?: string | null
+          commission?: number
+          created_at?: string
+          external_trade_id?: string
+          id?: string
+          open_price?: number | null
+          opened_at?: string
+          position_id?: string | null
+          profit?: number
+          raw_data?: NonNullable<Json>
+          side?: string
+          status?: string
+          stop_loss?: number | null
+          swap?: number
+          symbol?: string
+          take_profit?: number | null
+          trading_account_id?: string
+          updated_at?: string
+          user_id?: string
+          volume?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "trades_trading_account_id_fkey"
+            columns: ["trading_account_id"]
+            isOneToOne: false
+            referencedRelation: "trading_accounts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      trading_accounts: {
+        Row: {
+          account_name: string
+          created_at: string
+          currency: string
+          external_account_id: string
+          id: string
+          last_error: string | null
+          last_synced_at: string | null
+          login: string
+          platform: string
+          provider: string
+          server_name: string
+          status: string
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          account_name?: string
+          created_at?: string
+          currency?: string
+          external_account_id: string
+          id?: string
+          last_error?: string | null
+          last_synced_at?: string | null
+          login?: string
+          platform: string
+          provider?: string
+          server_name?: string
+          status?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          account_name?: string
+          created_at?: string
+          currency?: string
+          external_account_id?: string
+          id?: string
+          last_error?: string | null
+          last_synced_at?: string | null
+          login?: string
+          platform?: string
+          provider?: string
+          server_name?: string
+          status?: string
+          updated_at?: string
+          user_id?: string
         }
         Relationships: []
       }
